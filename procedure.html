@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WHS Procedure</title>
+    <style>
+        /* CRITICAL FIX: Ensure padding and borders don't break width calculation */
+        * {
+            box-sizing: border-box; 
+        }
+
+        /* --- 1. SET UP FULL PAGE LAYOUT --- */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%; /* Force full height */
+            width: 100%;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden; /* Prevent side scrolling */
+        }
+
+        /* --- 2. FIXED BACKGROUND IMAGE LAYER --- */
+        .background-layer {
+            position: fixed; /* Stays in place even when scrolling */
+            top: 0;
+            left: 0;
+            width: 100vw; /* 100% of viewport width */
+            height: 100vh; /* 100% of viewport height */
+            z-index: -2; /* Put it way in the back */
+            
+            /* NOTE: This SharePoint link will likely fail as a background image URL on a public HTML page. 
+               You should use a publicly accessible image link or a local file (e.g., background.jpg). */
+            background-image: url('https://20db.sharepoint.com/:i:/s/20dBHearingSdnBhd/IQALaKAMxaldT49RMAoKgBD6Ae5ieMeHeuJs0q3lISBtJLg?e=Hmzg06'); 
+            background-size: cover; /* Stretch to fill screen */
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* --- 3. TRANSPARENT WHITE OVERLAY --- */
+        .overlay-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Behind content, in front of image */
+            background-color: rgba(255, 255, 255, 0.8); 
+        }
+
+        /* --- 4. MAIN CONTENT WRAPPER --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px; /* Space from top */
+        }
+
+        .wrapper {
+            /* Full-screen look */
+            width: 98%; 
+            
+            background-color: rgba(255, 255, 255, 0.95); /* Transparent white box */
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            padding: 0; 
+        }
+
+        /* --- Header Panel --- */
+        .header-panel {
+            background-color: #F5E82C;
+            min-height: 150px;
+            padding: 15px;
+            border-radius: 18px 18px 0 0;
+            color: #333;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: none; 
+            margin-bottom: 0; 
+        }
+        .header-panel h2 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+            font-family: 'Times New Roman', serif;
+        }
+        .header-panel img {
+            width: 150px; 
+            height: auto;
+            margin-top: 5px;
+        }
+
+        /* --- Content Box (for Search and Buttons) --- */
+        .content-box {
+            background-color: white; 
+            border-radius: 18px; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+            margin: 15px 25px; 
+            padding: 20px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-container {
+            padding: 0; 
+            width: 100%; 
+            text-align: center;
+        }
+
+        .google-search-input {
+            width: 90%;
+            max-width: 600px;
+            padding: 12px 20px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 1.1em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+            background-color: white;
+            margin-bottom: 0; 
+        }
+        .google-search-input:focus {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            outline: none;
+        }
+
+        /* --- Button Grid Container --- */
+        .button-grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px; 
+            padding: 20px; 
+            justify-content: center;
+            background-color: white; 
+            border-radius: 18px; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+            margin: 15px 25px; 
+            margin-top: 0; 
+        }
+
+        .index-button {
+            /* Button calculation for 4 buttons per row on large screens */
+            width: calc((100% - 30px) / 4); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white !important;
+            
+            min-height: 120px;
+            padding: 15px;
+            font-size: 24px; 
+            font-weight: 600;
+            text-align: center;
+
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .index-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Media query for smaller screens (e.g., mobile) */
+        @media (max-width: 1200px) {
+             .index-button {
+                width: calc((100% - 20px) / 3); 
+                font-size: 22px; 
+            }
+        }
+        @media (max-width: 768px) {
+            .index-button {
+                width: calc((100% - 10px) / 2); 
+                font-size: 20px; 
+            }
+            .content-box, .button-grid-container {
+                margin: 10px 15px; 
+            }
+        }
+        @media (max-width: 480px) {
+             .index-button {
+                width: 100%; 
+                font-size: 18px; 
+            }
+            .content-box, .button-grid-container {
+                margin: 10px 10px; 
+            }
+        }
+
+        /* --- EXPANDED COLOR PALETTE (16 UNIQUE COLORS) --- */
+        .color-01 { background-color: #00ADB5; } /* Cyan */
+        .color-02 { background-color: #FF6B8B; } /* Pink */
+        .color-03 { background-color: #8C52FF; } /* Purple Mid */
+        .color-04 { background-color: #FF9F43; } /* Orange */
+        .color-05 { background-color: #5D3FD3; } /* Purple Dark */
+        .color-06 { background-color: #FFD700; } /* Gold Yellow */
+        .color-07 { background-color: #008080; } /* Teal */
+        .color-08 { background-color: #800000; } /* Maroon */
+        .color-09 { background-color: #000080; } /* Navy Blue */
+        .color-10 { background-color: #808000; } /* Olive */
+        .color-11 { background-color: #FF8C00; } /* Dark Orange */
+        .color-12 { background-color: #0000CD; } /* Medium Blue */
+        .color-13 { background-color: #B22222; } /* Firebrick Red */
+        .color-14 { background-color: #3CB371; } /* Medium Sea Green */
+        .color-15 { background-color: #FFC0CB; } /* Light Pink */
+        .color-16 { background-color: #1C1B1B; } /* Black (reserved for Back to Index) */
+
+
+    </style>
+</head>
+<body>
+
+<div class="background-layer"></div>
+<div class="overlay-layer"></div>
+
+<div class="wrapper">
+    
+    <div class="header-panel">
+        <h2>WHS Procedure</h2>
+        <img src="https://www.20dbhearing.com/my/public/themes/20dB/images/logo-20dB-Hearing.webp" alt="20dB Hearing Logo">
+    </div>
+
+    <div class="content-box"> 
+        <div class="search-container">
+            <input 
+                list="ready-words" 
+                id="search-input" 
+                name="search-term"
+                placeholder="Search instantly..."
+                class="google-search-input"
+                onchange="redirectToLink(this.value)"
+            >
+            <datalist id="ready-words">
+               <option value="WHS Procedure Folder">
+               <option value="Outlet Code">
+               <option value="PO Type">
+               <option value="Cancellation PO">
+               <option value="Close PO">
+               <option value="EM Or Outlet Stock For HPO">
+               <option value="Consignment Stock">
+               <option value="GRN Entry Instructions">
+               <option value="GRN Creation - Briefing Video">
+               <option value="Free Recevier">
+               <option value="New Item Code and Pricing">
+               <option value="Faulty Return">
+               <option value="Hearing Aids Repair">
+               <option value="Courier Insurance Submission">
+               <option value="Others">
+               <option value="Back to Index">
+            </datalist>
+        </div>
+    </div>
+    
+    <div class="button-grid-container">
+        <a id="link-whs" 
+            href="https://20db.sharepoint.com/:f:/s/20dBHearingSdnBhd/IgC71awvzZ7VQrFUzUN2YZkqAQiNq7_izso-kpC4ZAMuq3U?e=EUWrZ1" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-01">
+            📚 WHS Procedure Folder
+        </a>
+        
+        <a id="link-outlet-code" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQD9vrky4kvRT6xFcBj2St59AddKJ5n6Edkudf71RRB56ks?e=PcyRoA" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-02">
+            🏢 Outlet Code
+        </a>
+
+        <a id="link-po-type" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQAM01hdbgcMQLlHh-U9saTRAUxIZKTHLq99RuZCJgsCzws?e=eCKdD7" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-03">
+            🛒 PO Type
+        </a>
+        
+        <a id="link-cancellation-po" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQChwNk3pmsQQ7jpC6bl-LWEATqxndOJCtc5eKGwYpaOjRw?e=1rDLZ2" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-04">
+            ❌ Cancellation PO
+        </a>
+
+        <a id="link-close-po" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQDCmoac-3xER5vjtj3Rv7ahAYQEoi0-r-085ghEv3rqzD4?e=3DTf3L" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-05">
+            ✅ Close PO
+        </a>
+        
+        <a id="link-em-stock" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQB9lJFM-UJkQoY2fqY-chBlAZnQ30ehK3aI-1GEzYJZ_S8?e=tSamaQ" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-06">
+            📦 EM Or Outlet Stock For HPO
+        </a>
+
+        <a id="link-consignment-stock" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQClomWnUqJUQLtrGthacMK5ASuUTRpryRaIJsfJ2tuOShc?e=m4UEFq" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-07">
+            🚚 Consignment Stock
+        </a>
+
+        <a id="link-grn-entry" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQDmI6zGKygtSbbJZJbWT2j7AaJPVQiZaJxzkYIf9xZm8Xs?e=6ARoDQ" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-08">
+            📝 GRN Entry Instructions
+        </a>
+        
+        <a id="link-grn-briefing" 
+            href="https://20db.sharepoint.com/:v:/s/20dBHearingSdnBhd/IQBJtC1B4691Q5gn4iQ0FjTiAWlxXbkdRU0x4T0P3okrVnM?e=ai336E" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-09">
+            📹 GRN Creation - Briefing Video
+        </a>
+
+        <a id="link-free-receiver" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQAKM8k13WXqQ5nFC84cSVMMAdDJ5GHDF0882I_qCxUO7HI?e=carbDO" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-10">
+            🆓 Free Receiver
+        </a>
+
+        <a id="link-new-item" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQDqX4owBPfVQawK5ndjEpgnAQKOTStca95aQNaXo6W7ZNo?e=5jPknu" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-11">
+            🏷️ New Item Code and Pricing
+        </a>
+        
+        <a id="link-faulty" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQDXHpVAlEl1TJ-VlLY6QiaQAVvv3YmuYmvL5hjh-LQInZk?e=YY7H1I" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-12">
+            ⚠️ Faulty Return
+        </a>
+
+        <a id="link-hearing-aids-repair" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQB64SQ9Bd9CTp1_fjIfRs0AAZtoypR9qIS9BG50gxuUM3s?e=MBlols" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-13">
+            ⚙️ Hearing Aids Repair
+        </a>
+
+        <a id="link-courier-insurance" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQAOEZNWdBFgRpVeBLCXu5JiAcIilIKRhN2jLWyf53EtJTg?e=Nc8Qop" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-14">
+            🛡️ Courier Insurance Submission
+        </a>
+
+        <a id="link-30day" 
+            href="Others.html" 
+            data-interception="off" 
+            class="index-button color-15">
+            🗃️ Others
+        </a>
+        
+        <a id="link-index" 
+            href="index.html" 
+            data-interception="off" 
+            class="index-button color-16">
+            ↩️ Back to Index
+        </a>
+
+    </div>
+</div>
+
+<script>
+    /**
+     * Redirects the user based on the selected value from the search bar (datalist).
+     * Maps multiple specific search terms to the main button URLs.
+     */
+    function redirectToLink(selectedValue) {
+        // Define the mapping from Datalist values to the main button links
+        const linkMap = {
+            "WHS Procedure Folder": document.getElementById('link-whs').href,
+            "Outlet Code": document.getElementById('link-outlet-code').href,
+            "PO Type": document.getElementById('link-po-type').href,
+            "Cancellation PO": document.getElementById('link-cancellation-po').href,
+            "Close PO": document.getElementById('link-close-po').href,
+            "EM Or Outlet Stock For HPO": document.getElementById('link-em-stock').href,
+            "Consignment Stock": document.getElementById('link-consignment-stock').href,
+            "GRN Entry Instructions": document.getElementById('link-grn-entry').href,
+            "GRN Creation - Briefing Video": document.getElementById('link-grn-briefing').href,
+            "Free Recevier": document.getElementById('link-free-receiver').href,
+            "New Item Code and Pricing": document.getElementById('link-new-item').href,
+            "Faulty Return": document.getElementById('link-faulty').href,
+            "Hearing Aids Repair": document.getElementById('link-hearing-aids-repair').href,
+            "Courier Insurance Submission": document.getElementById('link-courier-insurance').href,
+            "Others": document.getElementById('link-30day').href,
+            "Back to Index": document.getElementById('link-index').href,
+        };
+
+        const targetUrl = linkMap[selectedValue];
+
+        if (targetUrl) {
+            // Check if the link is a local HTML file or a SharePoint link
+            const isInternal = targetUrl.endsWith(".html"); 
+
+            if (isInternal) {
+                // Navigate in the current tab/window for internal links
+                window.location.href = targetUrl; 
+            } else if (targetUrl.startsWith('#')) {
+                // Ignore placeholder links
+                alert(`Placeholder link for "${selectedValue}". Please update the HTML with the correct URL.`);
+            } else {
+                // Open external links (SharePoint) in a new tab
+                window.open(targetUrl, '_blank', 'noopener'); 
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

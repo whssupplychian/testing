@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Others</title>
+    <style>
+        /* CRITICAL FIX: Ensure padding and borders don't break width calculation */
+        * {
+            box-sizing: border-box; 
+        }
+
+        /* --- 1. SET UP FULL PAGE LAYOUT --- */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%; /* Force full height */
+            width: 100%;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden; /* Prevent side scrolling */
+        }
+
+        /* --- 2. FIXED BACKGROUND IMAGE LAYER --- */
+        .background-layer {
+            position: fixed; /* Stays in place even when scrolling */
+            top: 0;
+            left: 0;
+            width: 100vw; /* 100% of viewport width */
+            height: 100vh; /* 100% of viewport height */
+            z-index: -2; /* Put it way in the back */
+            
+            background-image: url('https://20db.sharepoint.com/:i:/s/20dBHearingSdnBhd/IQALaKAMxaldT49RMAoKgBD6Ae5ieMeHeuJs0q3lISBtJLg?e=Hmzg06'); 
+            background-size: cover; /* Stretch to fill screen */
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* --- 3. TRANSPARENT WHITE OVERLAY --- */
+        .overlay-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Behind content, in front of image */
+            background-color: rgba(255, 255, 255, 0.4); 
+        }
+
+        /* --- 4. MAIN CONTENT WRAPPER --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px; /* Space from top */
+        }
+
+        .wrapper {
+            width: 95%; /* Use 95% of the screen width */
+            max-width: 1200px; /* Added max-width for better control on very large screens */
+            background-color: rgba(255, 255, 255, 0.85); /* Slightly transparent white box */
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* --- Search Box Styling (Google Style) --- */
+        .search-container {
+            padding: 25px 35px 5px; 
+            text-align: center;
+        }
+
+        .google-search-input {
+            width: 90%;
+            max-width: 600px;
+            padding: 12px 20px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            font-size: 1.1em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+        .google-search-input:focus {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            outline: none;
+        }
+
+        /* --- Header Panel --- */
+        .header-panel {
+            background-color: #F5E82C;
+            min-height: 150px;
+            padding: 15px;
+            border-radius: 18px 18px 0 0;
+            color: #333;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .header-panel h2 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+            font-family: 'Times New Roman', serif;
+        }
+        .header-panel img {
+            width: 150px; 
+            height: auto;
+            margin-top: 5px;
+        }
+
+        /* --- Button Grid Container --- */
+        .button-grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px; 
+            padding: 25px;
+            padding-top: 15px; 
+            justify-content: space-between;
+        }
+
+        .index-button {
+            /* Ensures exactly 3 buttons per row */
+            width: calc((100% - 16px) / 3); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white !important;
+            
+            min-height: 120px;
+            padding: 15px;
+            font-size: 25px;
+            font-weight: 600;
+            text-align: center;
+
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .index-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Color Palette */
+        .color-cyan { background-color: #00ADB5; }
+        .color-pink { background-color: #FF6B8B; }
+        .color-purple-mid { background-color: #8C52FF; }
+        .color-orange { background-color: #FF9F43; }
+        .color-purple-dark { background-color: #5D3FD3; }
+        .color-yellow { background-color: #FFD700; }
+        .color-black { background-color: #1C1B1B; }
+
+    </style>
+</head>
+<body>
+
+<div class="background-layer"></div>
+
+<div class="overlay-layer"></div>
+
+<div class="wrapper">
+    
+    <div class="header-panel">
+        <h2>Others</h2>
+        <img src="https://www.20dbhearing.com/my/public/themes/20dB/images/logo-20dB-Hearing.webp" alt="20dB Hearing Logo">
+    </div>
+
+    <div class="search-container">
+        <input 
+            list="ready-words" 
+            id="search-input" 
+            name="search-term"
+            placeholder="Search instantly..."
+            class="google-search-input"
+            onchange="redirectToLink(this.value)"
+        >
+        <datalist id="ready-words">
+            <option value="Folder">
+            <option value="30 days Return">
+            <option value="Signia Repair">
+            <option value="Office Closure">
+            <option value="Promotion">
+            <option value="Others Notice">
+            <option value="Back to Index">
+        </datalist>
+    </div>
+    
+    <div class="button-grid-container">
+        <a id="link-Folder" 
+            href="https://20db.sharepoint.com/:f:/s/20dBHearingSdnBhd/IgAGf8_eAP_-SYgsztV04ztXAYYXiGk17JQgfdT9JAXOJAc?e=vkGX7g" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-cyan">
+            📚 Folder
+        </a>
+        
+        <a id="link-refer" 
+            href="https://20db.sharepoint.com/:b:/s/20dBHearingSdnBhd/IQBejxDyz7NLSrgTplr_dPKLAfJXE-sCPzKwQ62szvJUUnA?e=M6c31c" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-pink">
+            ↩️ 30 days Return
+        </a>
+        
+        <a id="link-update" 
+            href="https://20db.sharepoint.com/:f:/s/20dBHearingSdnBhd/IgDzy3TqRzI1Q4gkOhEtIOwbAX-54TjC6wmtAVHZmG_tA0g?e=CwNATF" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-purple-mid">
+            ⚙️ Signia Repair
+        </a>
+        
+        <a id="link-obsolete" 
+            href="https://20db.sharepoint.com/:w:/s/20dBHearingSdnBhd/IQA5oYIKl9MhR59W-WVVk1hFAfl20iUryn--7DVqVf11Ehs?e=ALg53b" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-orange">
+            🚪 Office Closure
+        </a>
+        
+        <a id="link-training" 
+            href="https://20db.sharepoint.com/:w:/s/20dBHearingSdnBhd/IQA1Ubvk2V7HTKLRe7dQkdGKARlnV_Iair1zZJzoZTAlI_Y?e=Agr1S5" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-purple-dark">
+            🎉 Promotion
+        </a>
+        
+        <a id="link-sharing" 
+            href="https://20db.sharepoint.com/:w:/s/20dBHearingSdnBhd/IQBLwQ596l0tRLfOkYSzNTSIAXtMgP3GqijnCRSrcEHnaBg?e=lbe1sq" 
+            target="_blank" 
+            data-interception="off" 
+            class="index-button color-yellow">
+            📑 Others Notice
+        </a>
+
+        <a id="link-index" 
+            href="index.html" 
+            data-interception="off" 
+            class="index-button color-black">
+            🔙 Back to Index
+        </a>
+
+    </div>
+</div>
+
+<script>
+    function redirectToLink(selectedValue) {
+        // 💥 FIX APPLIED HERE: The IDs now match the button IDs exactly (e.g., 'link-Folder' instead of 'link-folder') 💥
+        const linkMap = {
+            "Folder": document.getElementById('link-Folder').href, // Capital 'F' matched
+            "30 days Return": document.getElementById('link-refer').href,
+            "Signia Repair": document.getElementById('link-update').href,
+            "Office Closure": document.getElementById('link-obsolete').href,
+            "Promotion": document.getElementById('link-training').href,
+            "Others Notice": document.getElementById('link-sharing').href,
+            "Back to Index": document.getElementById('link-index').href, 
+        };
+
+        const targetUrl = linkMap[selectedValue];
+
+        if (targetUrl) {
+            // Logic to open internal links in the current tab
+            if (selectedValue === "Back to Index") {
+                // Navigate in the current tab/window
+                window.location.href = targetUrl; 
+            } else {
+                // Open external links (SharePoint) in a new tab
+                window.open(targetUrl, '_blank', 'noopener'); 
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
